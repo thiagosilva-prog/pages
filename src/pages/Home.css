@@ -1,0 +1,5 @@
+.home-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.home-card{max-width:420px;width:100%;padding:40px 32px;border-radius:20px;text-align:center;}
+.home-logo{font-size:20px;font-weight:800;letter-spacing:-0.01em;margin-bottom:12px;}
+.home-logo em{font-style:normal;color:var(--accent);}
+.home-card p{color:var(--text-secondary);margin-bottom:24px;font-size:14px;}
