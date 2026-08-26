@@ -6,6 +6,8 @@ import Faq from '../../components/Faq.jsx'
 import Bento from '../../components/Bento.jsx'
 import BentoCell from '../../components/BentoCell.jsx'
 import Shot from '../../components/Shot.jsx'
+import MacbookFrame from '../../components/MacbookFrame.jsx'
+import PhoneFrame from '../../components/PhoneFrame.jsx'
 import TourItem from '../../components/TourItem.jsx'
 import Glow from '../../components/Glow.jsx'
 import Eyebrow from '../../components/Eyebrow.jsx'
@@ -92,8 +94,6 @@ export default function DreFinanceiro() {
       <Topbar
         logoIcon="📊"
         logo={<>Planilha <em>DRE</em> Jurídico</>}
-        ctaHref={CHECKOUT_URL}
-        ctaText="Quero a planilha"
       />
 
       <section className="hero relative">
@@ -118,13 +118,24 @@ export default function DreFinanceiro() {
             </div>
 
             <div className="hero-mock">
-              <Shot
-                strong
-                loading="eager"
-                tab="Dashboard — Indicadores Estratégicos"
-                src="/dre-financeiro/dashboard.jpg"
-                alt="Print real do Dashboard da planilha, com Receita Líquida, EBITDA, Margem Líquida e representatividade dos centros de custo"
-              />
+              <div className="mock-desktop-only">
+                <MacbookFrame>
+                  <img
+                    src="/dre-financeiro/dashboard.jpg"
+                    alt="Print real do Dashboard da planilha, com Receita Líquida, EBITDA, Margem Líquida e representatividade dos centros de custo"
+                    loading="eager"
+                  />
+                </MacbookFrame>
+              </div>
+              <div className="mock-mobile-only">
+                <PhoneFrame>
+                  <img
+                    src="/dre-financeiro/dashboard.jpg"
+                    alt="Print real do Dashboard da planilha, com Receita Líquida, EBITDA, Margem Líquida e representatividade dos centros de custo"
+                    loading="eager"
+                  />
+                </PhoneFrame>
+              </div>
             </div>
           </div>
         </div>

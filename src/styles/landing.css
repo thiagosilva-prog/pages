@@ -95,12 +95,89 @@ h1 .grad{color:var(--accent);}
 .hero-note strong{color:var(--text-secondary);font-weight:600;}
 
 /* ===== Real product screenshots ===== */
-.hero-mock{position:relative;}
+.hero-mock{position:relative;width:100%;min-width:0;}
 .shot{border-radius:14px;overflow:hidden;}
 .shot-bar{height:32px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#12161C;border-bottom:1px solid rgba(255,255,255,0.06);}
 .shot-bar span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.18);display:block;}
 .shot-bar .tab{margin-left:8px;font-size:10.5px;color:rgba(255,255,255,0.5);letter-spacing:.02em;}
 .shot img{display:block;width:100%;height:auto;}
+
+/* ===== MacBook mockup ===== */
+.mac-mockup{
+  --mac-bezel:#1c1d1f;
+  --mac-bezel-edge:#3a3b3d;
+  --mac-base-top:#d6d8db;
+  --mac-base-bottom:#a9adb2;
+  --mac-hinge-shadow:rgba(0,0,0,.35);
+  width:100%;max-width:600px;margin:0 auto;
+}
+.mac-lid{
+  position:relative;
+  background:var(--mac-bezel);
+  border-radius:22px 22px 0 0;
+  padding:16px 16px 22px;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.45), inset 0 0 0 1px var(--mac-bezel-edge);
+}
+.mac-notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:140px;height:16px;
+  background:var(--mac-bezel);
+  border-radius:0 0 10px 10px;
+  z-index:3;
+}
+.mac-screen{
+  position:relative;width:100%;aspect-ratio:16/10;
+  background:#05070a;border-radius:8px;overflow:hidden;
+}
+.mac-screen img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+}
+.mac-hinge{
+  height:10px;
+  background:linear-gradient(to bottom, var(--mac-bezel-edge), var(--mac-base-top));
+  box-shadow:inset 0 6px 10px -4px var(--mac-hinge-shadow);
+}
+.mac-base{
+  position:relative;height:20px;
+  background:linear-gradient(to bottom, var(--mac-base-top), var(--mac-base-bottom));
+  border-radius:0 0 10px 10px;
+  box-shadow:0 18px 30px -12px rgba(0,0,0,.35), inset 0 -6px 10px -4px rgba(0,0,0,.15);
+}
+.mac-base::before{
+  content:"";
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:130px;height:6px;
+  background:var(--mac-base-bottom);
+  border-radius:0 0 8px 8px;
+}
+.mac-shadow{
+  width:88%;height:34px;margin:14px auto 0;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 70%);
+}
+
+/* ===== Phone mockup (mobile hero) ===== */
+.phone-mockup{width:100%;max-width:230px;margin:0 auto;}
+.phone-body{
+  position:relative;
+  background:#1c1d1f;
+  border-radius:40px;
+  padding:10px;
+  box-shadow:0 1px 2px rgba(16,24,32,.06), inset 0 0 0 2px #3a3b3d, 0 26px 50px -22px rgba(16,24,32,.4);
+}
+.phone-island{
+  position:absolute;top:20px;left:50%;transform:translateX(-50%);
+  width:70px;height:20px;background:#05070a;border-radius:11px;z-index:3;
+}
+.phone-screen{
+  position:relative;width:100%;aspect-ratio:9/19.5;
+  background:#05070a;border-radius:28px;overflow:hidden;
+}
+.phone-screen img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;display:block;
+}
+
+/* ===== Mockup swap: laptop above the tablet breakpoint, phone below it ===== */
+.mock-mobile-only{display:none;}
 
 /* ===== Sections ===== */
 section{padding:88px 0;position:relative;}
@@ -224,6 +301,8 @@ footer p{font-size:12px;color:var(--text-muted);}
   .tour-item.rev .tour-text{order:1;}
   .tour-item.rev .shot{order:2;}
   section{padding:60px 0;}
+  .mock-desktop-only{display:none;}
+  .mock-mobile-only{display:block;}
 }
 @media (max-width:520px){
   .price-box{flex-direction:column;align-items:flex-start;gap:6px;}

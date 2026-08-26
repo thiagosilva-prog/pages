@@ -8,7 +8,7 @@ export default function Topbar({ logoIcon, logo, ctaHref, ctaText }) {
           <div className="logo-mark">{logoIcon}</div>
           <span>{logo}</span>
         </Link>
-        <a href={ctaHref} className="btn btn-lime">{ctaText}</a>
+        {ctaHref && ctaText && <a href={ctaHref} className="btn btn-lime">{ctaText}</a>}
       </div>
     </div>
   )
